@@ -50,7 +50,7 @@
       </svg>
       <div class="a lg" style="left:24px">${logo(c, 'emblem')}</div>
       <div class="a lg" style="right:24px">${logo(c, 'tripura')}</div>
-      <div class="a hd"><b>${GOV}</b><span class="o">${H(c.office)}</span><span class="d">${district(e, c)}</span></div>
+      <div class="a hd"><b data-fit>${GOV}</b><span class="o">${H(c.office)}</span><span class="d">${district(e, c)}</span></div>
       <div class="a pho">${photo(e)}</div>
       <div class="a nm" data-fit>${V(e.name)}</div>
       <div class="a ds" data-fit>${V(e.designation)}</div>
@@ -65,7 +65,7 @@
       </svg>
       <div class="a lgb" style="left:38px">${logo(c, 'emblem')}</div>
       <div class="a lgb" style="right:36px">${logo(c, 'tripura')}</div>
-      <div class="a hdb"><b>${GOV}</b><span>${H(c.office)}</span></div>
+      <div class="a hdb"><b data-fit>${GOV}</b><span>${H(c.office)}</span></div>
       <div class="a tric" style="left:40px;right:40px;top:142px;height:5px"></div>
       ${backBody(e, c, 'left:40px;right:40px;top:164px;bottom:58px')}</div>`
   };
@@ -79,7 +79,7 @@
       <div class="a gl" style="top:268px"></div>
       <div class="a lg" style="left:24px">${logo(c, 'emblem')}</div>
       <div class="a lg" style="right:24px">${logo(c, 'tripura')}</div>
-      <div class="a hd"><b>${GOV}</b><span class="o">${H(c.office)}</span><span class="d">${district(e, c)}</span></div>
+      <div class="a hd"><b data-fit>${GOV}</b><span class="o">${H(c.office)}</span><span class="d">${district(e, c)}</span></div>
       <div class="a pill"><span>EMPLOYEE IDENTITY CARD</span></div>
       <div class="a pho">${photo(e)}</div>
       <div class="a nm" data-fit>${V(e.name)}</div>
@@ -98,7 +98,7 @@
       <div class="a gl" style="top:150px"></div>
       <div class="a lgs" style="left:24px">${logo(c, 'emblem')}</div>
       <div class="a lgs" style="right:24px">${logo(c, 'tripura')}</div>
-      <div class="a hd" style="left:118px;right:118px;top:36px"><b>${GOV}</b><span class="o">${H(c.office)}</span></div>
+      <div class="a hd" style="left:118px;right:118px;top:36px"><b data-fit>${GOV}</b><span class="o">${H(c.office)}</span></div>
       ${backBody(e, c, 'left:38px;right:38px;top:176px;bottom:66px')}
       <div class="a fbb"><div class="tric"></div><span>GOVERNMENT OF TRIPURA</span></div></div>`
   };
@@ -111,7 +111,7 @@
       <img class="a wm" src="${src(c.emblem || LOGOS.emblem)}" alt="" style="object-fit:contain">
       <div class="a lg" style="left:28px">${logo(c, 'emblem')}</div>
       <div class="a lg" style="right:26px">${logo(c, 'tripura')}</div>
-      <div class="a hd"><i>त्रिपुरा सरकार</i><b>${GOV}</b><span>${H(c.office)}</span></div>
+      <div class="a hd"><i>त्रिपुरा सरकार</i><b data-fit>${GOV}</b><span>${H(c.office)}</span></div>
       <div class="a bands" style="top:164px"></div>
       <div class="a pho">${photo(e)}</div>
       <div class="a nm" data-fit>${V(e.name)}</div>
@@ -124,7 +124,7 @@
       <div class="a sf"></div>
       <div class="a lgs" style="left:30px">${logo(c, 'emblem')}</div>
       <div class="a lgs" style="right:28px">${logo(c, 'tripura')}</div>
-      <div class="a hd" style="top:28px;left:118px;right:118px"><i>त्रिपुरा सरकार</i><b>${GOV}</b><span>${H(c.office)}</span></div>
+      <div class="a hd" style="top:28px;left:118px;right:118px"><i>त्रिपुरा सरकार</i><b data-fit>${GOV}</b><span>${H(c.office)}</span></div>
       <div class="a bands" style="top:136px"></div>
       ${backBody(e, c, 'left:40px;right:40px;top:172px;bottom:66px')}
       <div class="a fbb">${H(district(e, c) || 'TRIPURA')}</div></div>`
@@ -138,7 +138,7 @@
       <div class="a vt"><span>${GOV}</span></div>
       <div class="a le">${logo(c, 'emblem')}</div>
       <div class="a lt">${logo(c, 'tripura')}</div>
-      <div class="a hd"><b>${GOV}</b><span>${H(c.office)}</span></div>
+      <div class="a hd"><b data-fit>${GOV}</b><span>${H(c.office)}</span></div>
       <div class="a hr" style="top:142px"></div>
       <div class="a pho">${photo(e)}</div>
       <div class="a info">
@@ -157,7 +157,7 @@
       <div class="a vt"><span>EMPLOYEE IDENTITY CARD</span></div>
       <div class="a les">${logo(c, 'emblem')}</div>
       <div class="a lts">${logo(c, 'tripura')}</div>
-      <div class="a hd hds"><b>${GOV}</b><span>${H(c.office)}</span></div>
+      <div class="a hd hds"><b data-fit>${GOV}</b><span>${H(c.office)}</span></div>
       <div class="a hr" style="top:128px"></div>
       ${backBody(e, c, 'left:106px;right:24px;top:148px;bottom:30px')}</div>`
   };
@@ -169,7 +169,7 @@
       <div class="a hb"></div><div class="a st tric" style="top:128px"></div>
       <div class="a lg" style="left:22px">${logo(c, 'emblem')}</div>
       <div class="a lg" style="right:22px">${logo(c, 'tripura')}</div>
-      <div class="a hd"><b>${GOV}</b><span class="o">${H(c.office)}</span><span class="d">${district(e, c)}</span></div>
+      <div class="a hd"><b data-fit>${GOV}</b><span class="o">${H(c.office)}</span><span class="d">${district(e, c)}</span></div>
       <div class="a pho">${photo(e)}</div>
       <div class="a bgb">BLOOD GROUP&nbsp;&nbsp;${V(e.blood)}</div>
       <div class="a nm" data-fit>${V(e.name)}</div>
@@ -188,7 +188,7 @@
       <div class="a hbs"></div><div class="a st tric" style="top:92px;height:6px"></div>
       <div class="a lgs" style="left:20px">${logo(c, 'emblem')}</div>
       <div class="a lgs" style="right:20px">${logo(c, 'tripura')}</div>
-      <div class="a hds"><b>${GOV}</b><span>${H(c.office)}</span></div>
+      <div class="a hds"><b data-fit>${GOV}</b><span>${H(c.office)}</span></div>
       <div class="bkb" style="left:36px;width:484px;top:116px;bottom:56px">${fieldsTop(e)}</div>
       <div class="a col2"><div class="qr">${qr(e)}</div>${notes(c)}${sigs(e, c, false)}</div>
       <div class="a fbs">GOVERNMENT OF TRIPURA</div></div>`

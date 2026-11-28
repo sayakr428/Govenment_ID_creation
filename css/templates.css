@@ -13,7 +13,7 @@
 .idc .logo{width:100%;height:100%;object-fit:contain}
 .idc .ph{width:100%;height:100%;object-fit:cover}
 .idc .ph0{width:100%;height:100%;display:block}
-.idc [data-fit]{white-space:nowrap;overflow:hidden}
+.idc [data-fit]{white-space:nowrap;overflow:hidden;text-overflow:clip}
 .idc .tric{background:linear-gradient(90deg,#ff9933 0 33.4%,#f2f2f2 33.4% 66.6%,#138808 66.6%)}
 .idc .tricv{background:linear-gradient(180deg,#ff9933 0 33.4%,#fff 33.4% 66.6%,#138808 66.6%)}
 
@@ -40,8 +40,8 @@
 /* ---------- 1. Government Red ---------- */
 .t-red{--ac:#c3191f}
 .t-red .lg{width:104px;height:104px;border-radius:50%;background:#fff;padding:11px;box-shadow:0 4px 12px rgba(0,0,0,.28);top:26px}
-.t-red .hd{left:134px;right:134px;top:30px;text-align:center;color:#fff}
-.t-red .hd b{display:block;font-size:20px;letter-spacing:.6px;line-height:1.2}
+.t-red .hd{left:130px;right:130px;top:30px;text-align:center;color:#fff}
+.t-red .hd b{display:block;font-size:19px;letter-spacing:.4px;line-height:1.2}
 .t-red .hd .o{display:block;font-size:14px;margin-top:6px;opacity:.95}
 .t-red .hd .d{display:block;font-size:12px;margin-top:4px;opacity:.85;letter-spacing:1px;text-transform:uppercase}
 .t-red .pho{left:165px;top:186px;width:210px;height:210px;border-radius:50%;border:8px solid #fff;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.3);background:#dfe3ea}
@@ -121,7 +121,7 @@
 .t-emr .vt span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-size:22px;letter-spacing:7px;font-weight:700;white-space:nowrap}
 .t-emr .le{left:106px;top:28px;width:66px;height:98px}
 .t-emr .lt{right:22px;top:28px;width:104px;height:96px}
-.t-emr .hd{left:180px;right:132px;top:36px;text-align:center}
+.t-emr .hd{left:176px;right:128px;top:36px;text-align:center}
 .t-emr .hd b{display:block;font-size:18px;color:#0a5134;letter-spacing:.5px;line-height:1.2}
 .t-emr .hd span{display:block;font-size:13px;color:#4b5563;margin-top:5px}
 .t-emr .hr{left:106px;right:22px;height:2px;background:#e2e8e4}
