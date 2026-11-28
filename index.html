@@ -113,7 +113,8 @@
       <label class="fld">Office name<input id="c_office"></label>
       <label class="fld">Default district<select id="c_district"></select></label>
       <label class="fld">Issuing authority (title)<input id="c_auth"></label>
-      <label class="fld">Card number prefix<input id="c_pfx"></label>
+      <label class="fld">Card number: fixed part<input id="c_cardBase" placeholder="TRP/DA/2026"></label>
+      <label class="fld">Number of employees (card numbers 001 to N)<input id="c_cardCount" type="number" min="1" max="999"></label>
       <label class="fld full">Return address (printed on card back)<textarea id="c_addr" rows="2"></textarea></label>
       <label class="fld">Default validity<select id="c_valid"></select></label>
     </div>

@@ -15,6 +15,8 @@
   const DEPTS = ['Office of the District Magistrate & Collector', 'General Administration Department', 'Revenue Department', 'Rural Development Department', 'Education Department', 'Health & Family Welfare Department', 'Public Works Department', 'Food, Civil Supplies & Consumer Affairs', 'Panchayati Raj Department', 'Social Welfare & Social Education', 'Agriculture & Farmers Welfare', 'Finance Department', 'District Election Office', 'District Treasury Office'];
 
   const SECTIONS = [
+    { title: 'ID card number', fields: [
+      { k: 'cardNo', l: 'Card number', req: 1, t: 'cardno', full: 1 }] },
     { title: 'Personal details', fields: [
       { k: 'name', l: 'Full name', req: 1, t: 'text', full: 1, ph: 'e.g. Ramesh Debbarma' },
       { k: 'father', l: "Father's / Spouse's name", t: 'text', full: 1 },
@@ -35,7 +37,7 @@
       { k: 'expiry', l: 'Valid upto', req: 1, t: 'date', yr: [Y + 20, Y - 2], full: 1, quick: 1 }] }
   ];
   const FIELDS = SECTIONS.flatMap(s => s.fields);
-  const DEF_CFG = { office: 'Office of the District Magistrate & Collector', district: 'West Tripura', auth: 'District Magistrate & Collector', addr: 'Office of the District Magistrate & Collector, Agartala, West Tripura - 799001', pfx: 'TRP/DA', valid: 5, authSign: '', emblem: '', logo: '' };
+  const DEF_CFG = { office: 'Office of the District Magistrate & Collector', district: 'West Tripura', auth: 'District Magistrate & Collector', addr: 'Office of the District Magistrate & Collector, Agartala, West Tripura - 799001', cardBase: `TRP/DA/${new Date().getFullYear()}`, cardCount: 150, valid: 5, authSign: '', emblem: '', logo: '' };
 
   /* ---------------- storage (IndexedDB with localStorage fallback) ---------------- */
   const store = (() => {
@@ -86,11 +88,11 @@
     return c.toDataURL(type, q);
   }
   const fileBase = e => `${(e.cardNo || 'id-card').replace(/[^\w-]+/g, '-')}_${(e.name || 'employee').trim().replace(/[^\w]+/g, '_')}`.replace(/_+$/, '');
-  function nextCardNo() {
-    const pre = `${cfg.pfx || 'TRP/DA'}/${Y}/`;
-    const n = emps.filter(e => (e.cardNo || '').startsWith(pre)).reduce((m, e) => Math.max(m, parseInt(e.cardNo.slice(pre.length)) || 0), 0);
-    return pre + String(n + 1).padStart(4, '0');
-  }
+  const cardBase = () => String(cfg.cardBase || '').trim().replace(/\/+$/, '');
+  const cardCount = () => Math.max(1, Math.min(999, parseInt(cfg.cardCount) || 150));
+  // The fixed part never changes; only the last 3 digits run 001..N.
+  const series = () => Array.from({ length: cardCount() }, (_, i) => `${cardBase()}/${String(i + 1).padStart(3, '0')}`);
+  function nextCardNo() { const used = new Set(emps.filter(e => !cur || e.id !== cur.id).map(e => e.cardNo)); return series().find(n => !used.has(n)) || ''; }
 
   /* ---------------- form building ---------------- */
   function dateHTML(f) {
@@ -103,6 +105,7 @@
     if (f.t === 'select') inp = `<select id="f_${f.k}"><option value="">— Select —</option>${f.opts.map(o => `<option>${o}</option>`).join('')}</select>`;
     else if (f.t === 'area') inp = `<textarea id="f_${f.k}" rows="2" placeholder="${f.ph || ''}"></textarea>`;
     else if (f.t === 'date') inp = dateHTML(f) + (f.quick ? `<div class="quick"><button type="button" class="btn sm" data-yrs="1">+1 year</button><button type="button" class="btn sm" data-yrs="3">+3 years</button><button type="button" class="btn sm" data-yrs="5">+5 years</button><button type="button" class="btn sm" data-yrs="10">+10 years</button></div>` : '');
+    else if (f.t === 'cardno') inp = `<div class="cbx" id="cbx"><input id="f_cardNo" autocomplete="off" spellcheck="false" placeholder="Search or type a card number, e.g. 045" role="combobox" aria-expanded="false" aria-controls="cbx-list"><button type="button" class="cbx-tog" tabindex="-1" aria-label="Show all card numbers">&#9662;</button><div class="cbx-list" id="cbx-list" role="listbox" hidden></div></div><small class="hint" id="cbx-hint"></small>`;
     else if (f.t === 'combo') inp = `<input id="f_${f.k}" list="dl_${f.k}" placeholder="${f.ph || ''}"><datalist id="dl_${f.k}">${f.list.map(o => `<option value="${H(o)}">`).join('')}</datalist>`;
     else inp = `<input id="f_${f.k}" type="${f.t}" placeholder="${f.ph || ''}" ${f.t === 'tel' ? 'inputmode="tel" maxlength="16"' : ''}>`;
     return `<div class="fld ${f.full ? 'full' : ''}" data-f="${f.k}"><span>${f.l}${f.req ? ' <span class="req">*</span>' : ''}</span>${inp}<span class="msg"></span></div>`;
@@ -124,7 +127,7 @@
   const getVal = f => (f.t === 'date' ? getDate(f.k) : $('#f_' + f.k).value.trim());
   const setVal = (f, v) => (f.t === 'date' ? setDate(f.k, v || '') : ($('#f_' + f.k).value = v || ''));
 
-  function formData() { const e = { ...cur }; FIELDS.forEach(f => (e[f.k] = getVal(f))); return e; }
+  function formData() { const e = { ...cur }; FIELDS.forEach(f => (e[f.k] = getVal(f))); e.cardNo = normNo(e.cardNo); return e; }
 
   /* ---------------- validation ---------------- */
   function validate() {
@@ -140,6 +143,7 @@
     if (e.dob && e.dob >= today()) errs.dob = 'Date of birth must be in the past';
     if (e.issue && e.expiry && e.expiry <= e.issue) errs.expiry = 'Must be after the date of issue';
     if (e.dob && e.doj && e.doj <= e.dob) errs.doj = 'Must be after the date of birth';
+    if (e.cardNo) { const d2 = emps.find(x => (x.cardNo || '').toLowerCase() === e.cardNo.toLowerCase() && x.id !== cur.id); if (d2) errs.cardNo = `Already given to ${d2.name} (Emp ID ${d2.empId})`; }
     if (e.empId) { const dup = emps.find(x => (x.empId || "").toLowerCase() === e.empId.toLowerCase() && x.id !== cur.id); if (dup) errs.empId = `Already used by ${dup.name} (${dup.cardNo})`; }
     $$('.fld[data-f]').forEach(el => { const m = errs[el.dataset.f]; el.classList.toggle('bad', !!m); el.querySelector('.msg').textContent = m || ''; });
     $('#err-photo').textContent = cur.photo ? '' : 'A photograph is required.';
@@ -184,12 +188,59 @@
   }
   const refresh = debounce(() => { renderPreview(); renderTemplates(); if (document.querySelector('.fld.bad') || $('#err-photo').textContent) validate(); }, 120);
 
+  /* ---------------- card-number dropdown (searchable, allows new values) ---------------- */
+  let extraNos = []; // numbers added by hand that are outside the 001..N series
+  const cbx = { inp: $('#f_cardNo'), list: $('#cbx-list'), opts: [], act: -1 };
+  function normNo(q) { q = String(q || '').trim(); return /^\d{1,3}$/.test(q) ? `${cardBase()}/${q.padStart(3, '0')}` : q; }
+  function rememberNo(n) { if (n && !series().includes(n) && !extraNos.includes(n)) { extraNos.push(n); store.set('extraNos', extraNos).catch(() => { }); } }
+  function allNos() { const s = series(), inS = new Set(s); return [...s, ...[...new Set([...extraNos, ...emps.map(e => e.cardNo)])].filter(n => n && !inS.has(n)).sort()]; }
+  const ownerOf = n => emps.find(e => e.cardNo === n && (!cur || e.id !== cur.id));
+  function cbHint() {
+    const used = new Set(emps.map(e => e.cardNo)), free = series().filter(n => !used.has(n)).length;
+    $('#cbx-hint').textContent = `${cardCount()} numbers: ${cardBase()}/001 to ${cardBase()}/${String(cardCount()).padStart(3, '0')} (${free} available). Type to search, e.g. 045, or type a new number to add it.`;
+  }
+  function cbRender(filter) {
+    const q = filter.trim(), ql = q.toLowerCase(), want = normNo(q), all = allNos();
+    cbx.opts = all.filter(n => !ql || n.toLowerCase().includes(ql) || n === want).map(n => ({ no: n, own: ownerOf(n) }));
+    if (q && !all.some(n => n.toLowerCase() === want.toLowerCase())) cbx.opts.unshift({ no: want, add: 1 });
+    const curV = cbx.inp.value.trim();
+    cbx.act = cbx.opts.findIndex(o => o.no === curV && !o.own);
+    if (cbx.act < 0 && q) cbx.act = cbx.opts.findIndex(o => !o.own);
+    cbx.list.innerHTML = cbx.opts.length ? cbx.opts.map((o, i) => `<div class="cbx-opt${o.own ? ' used' : ''}${o.add ? ' add' : ''}${o.no === curV ? ' sel' : ''}${i === cbx.act ? ' act' : ''}" data-i="${i}" role="option" aria-disabled="${!!o.own}"><b>${o.add ? '+ Add \u201c' + H(o.no) + '\u201d' : H(o.no)}</b><span>${o.add ? 'new card number' : o.own ? 'Given to ' + H(o.own.name) : o.no === curV ? 'Selected' : 'Available'}</span></div>`).join('')
+      : '<div class="cbx-none">No matching card number</div>';
+    const a = cbx.list.querySelector('.act') || cbx.list.querySelector('.sel'); if (a) a.scrollIntoView({ block: 'nearest' });
+  }
+  function cbOpen(filter = '') { cbRender(filter); cbx.list.hidden = false; cbx.inp.setAttribute('aria-expanded', 'true'); }
+  function cbClose() { cbx.list.hidden = true; cbx.inp.setAttribute('aria-expanded', 'false'); }
+  function cbPick(i) {
+    const o = cbx.opts[i]; if (!o || o.own) return;
+    cbx.inp.value = o.no; if (o.add) { rememberNo(o.no); toast(`Card number ${o.no} added`, 'ok'); }
+    cbClose(); refresh(); cbHint();
+  }
+  function cbMove(d) {
+    const ok = cbx.opts.map((o, i) => (o.own ? -1 : i)).filter(i => i >= 0); if (!ok.length) return;
+    let k = ok.indexOf(cbx.act); k = k < 0 ? (d > 0 ? 0 : ok.length - 1) : (k + d + ok.length) % ok.length; cbx.act = ok[k];
+    cbx.list.querySelectorAll('.cbx-opt').forEach(el => el.classList.toggle('act', +el.dataset.i === cbx.act));
+    const a = cbx.list.querySelector('.act'); if (a) a.scrollIntoView({ block: 'nearest' });
+  }
+  cbx.inp.addEventListener('focus', () => cbOpen(''));
+  cbx.inp.addEventListener('input', () => cbOpen(cbx.inp.value));
+  cbx.inp.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); if (cbx.list.hidden) cbOpen(''); cbMove(ev.key === 'ArrowDown' ? 1 : -1); }
+    else if (ev.key === 'Enter') { ev.preventDefault(); if (!cbx.list.hidden && cbx.act >= 0) cbPick(cbx.act); else { cbx.inp.value = normNo(cbx.inp.value); cbClose(); refresh(); } }
+    else if (ev.key === 'Escape') cbClose();
+  });
+  cbx.inp.addEventListener('blur', () => { cbClose(); const v = normNo(cbx.inp.value); if (v !== cbx.inp.value) { cbx.inp.value = v; refresh(); } });
+  $('.cbx-tog').addEventListener('mousedown', ev => { ev.preventDefault(); if (cbx.list.hidden) { cbx.inp.focus(); cbOpen(''); } else cbClose(); });
+  cbx.list.addEventListener('mousedown', ev => { ev.preventDefault(); const o = ev.target.closest('.cbx-opt'); if (o) cbPick(+o.dataset.i); });
+  document.addEventListener('mousedown', ev => { if (!ev.target.closest('#cbx')) cbClose(); });
+
   /* ---------------- form actions ---------------- */
   function fill(e) {
     clearErrors();
-    cur = e ? { ...e } : { id: null, photo: '', sign: '', cardNo: nextCardNo(), template: (cur && cur.template) || 'gov-red' };
+    cur = e ? { ...e } : { id: null, photo: '', sign: '', cardNo: '', template: (cur && cur.template) || 'gov-red' };
     FIELDS.forEach(f => setVal(f, e ? e[f.k] : ''));
-    if (!e) { setDate('issue', today()); setDate('expiry', addYears(today(), +cfg.valid || 5)); $('#f_district').value = cfg.district || ''; }
+    if (!e) { $('#f_cardNo').value = nextCardNo(); setDate('issue', today()); setDate('expiry', addYears(today(), +cfg.valid || 5)); $('#f_district').value = cfg.district || ''; }
     $('#form-title').textContent = e ? `Editing: ${e.name}` : 'New ID card';
     $('#btn-save').textContent = e ? 'Update card' : 'Save card';
     showImg('#pv-photo', cur.photo); showImg('#pv-sign', cur.sign);
@@ -225,7 +276,8 @@
     const bad = validate();
     if (bad.length) { toast('Please fix the highlighted fields.', 'bad'); const first = document.querySelector('.fld.bad') || $('#drop-photo'); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     const e = formData(); const isNew = !e.id;
-    if (isNew) { e.id = uid(); e.cardNo = nextCardNo(); e.created = new Date().toISOString(); }
+    if (isNew) { e.id = uid(); e.created = new Date().toISOString(); }
+    e.cardNo = normNo(e.cardNo); rememberNo(e.cardNo);
     e.updated = new Date().toISOString();
     try { await store.put(e); } catch (x) { toast('Could not save: ' + x.message, 'bad'); return; }
     await loadEmps();
@@ -314,7 +366,7 @@
   }));
 
   /* ---------------- saved list ---------------- */
-  async function loadEmps() { emps = (await store.all()).sort((a, b) => (a.cardNo || '').localeCompare(b.cardNo || '')); $('#cnt').textContent = emps.length; renderList(); }
+  async function loadEmps() { emps = (await store.all()).sort((a, b) => (a.cardNo || '').localeCompare(b.cardNo || '')); $('#cnt').textContent = emps.length; renderList(); cbHint(); }
   function renderList() {
     const q = $('#q').value.toLowerCase().trim();
     const L = emps.filter(e => !q || [e.name, e.empId, e.cardNo, e.designation, e.dept, e.district].join(' ').toLowerCase().includes(q));
@@ -337,7 +389,7 @@
     const b = ev.target.closest('[data-act]'); if (!b) return; const e = emps.find(x => x.id === b.closest('.item').dataset.id); if (!e) return;
     const a = b.dataset.act;
     if (a === 'edit') { fill(e); go('create'); window.scrollTo(0, 0); }
-    else if (a === 'dup') { const c = { ...e, id: null, cardNo: nextCardNo(), empId: '', name: e.name }; fill(null); cur = { ...cur, ...c, id: null }; FIELDS.forEach(f => setVal(f, c[f.k])); showImg('#pv-photo', cur.photo); showImg('#pv-sign', cur.sign); renderPreview(); renderTemplates(); go('create'); toast('Copied into a new card – enter a new Employee ID.'); }
+    else if (a === 'dup') { fill(null); const c = { ...e, id: null, cardNo: nextCardNo(), empId: '' }; cur = { ...cur, ...c, id: null }; FIELDS.forEach(f => setVal(f, c[f.k])); showImg('#pv-photo', cur.photo); showImg('#pv-sign', cur.sign); renderPreview(); renderTemplates(); go('create'); toast('Copied into a new card – enter a new Employee ID.'); }
     else if (a === 'del') { if (!confirm(`Delete the card for ${e.name} (${e.cardNo})? This cannot be undone.`)) return; await store.del(e.id); sel.delete(e.id); await loadEmps(); toast('Deleted'); }
     else download(e, a, { side: $('#dl-side').value, pdf: $('#dl-pdf').value });
   });
@@ -359,13 +411,14 @@
       save(await zip.generateAsync({ type: 'blob' }), `ID-cards_${fmt}_${today()}.zip`); toast('ZIP ready', 'ok');
     } catch (x) { console.error(x); toast('Export failed: ' + x.message, 'bad'); } finally { busy(false); }
   };
-  $('#backup').onclick = () => save(new Blob([JSON.stringify({ app: 'trp-idcard-maker', version: 1, exported: new Date().toISOString(), settings: cfg, employees: emps }, null, 1)], { type: 'application/json' }), `id-card-backup_${today()}.json`);
+  $('#backup').onclick = () => save(new Blob([JSON.stringify({ app: 'trp-idcard-maker', version: 1, exported: new Date().toISOString(), settings: cfg, extraNos, employees: emps }, null, 1)], { type: 'application/json' }), `id-card-backup_${today()}.json`);
   $('#restore').addEventListener('change', async ev => {
     const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
     try {
       const d = JSON.parse(await f.text()); if (!Array.isArray(d.employees)) throw new Error('Not a backup file from this app.');
       if (!confirm(`Import ${d.employees.length} card(s)${d.settings ? ' and office settings' : ''}? Cards with the same internal ID will be replaced.`)) return;
       for (const e of d.employees) if (e && e.id) await store.put(e);
+      if (Array.isArray(d.extraNos)) d.extraNos.forEach(rememberNo);
       if (d.settings) { cfg = { ...DEF_CFG, ...d.settings }; await store.set('cfg', cfg); applyCfg(); }
       await loadEmps(); toast(`Imported ${d.employees.length} card(s)`, 'ok');
     } catch (x) { toast('Import failed: ' + x.message, 'bad'); }
@@ -374,14 +427,14 @@
   /* ---------------- settings ---------------- */
   $('#c_district').innerHTML = '<option value="">— None —</option>' + DISTRICTS.map(d => `<option>${d}</option>`).join('');
   $('#c_valid').innerHTML = [1, 2, 3, 4, 5, 10].map(n => `<option value="${n}">${n} year${n > 1 ? 's' : ''}</option>`).join('');
-  const CF = ['office', 'district', 'auth', 'pfx', 'addr', 'valid'];
+  const CF = ['office', 'district', 'auth', 'cardBase', 'cardCount', 'addr', 'valid'];
   function applyCfg() {
     CF.forEach(k => ($('#c_' + (k === 'valid' ? 'valid' : k)).value = cfg[k] ?? ''));
     showImg('#pv-auth', cfg.authSign); $('#pv-em').src = cfg.emblem || LOGOS.emblem; $('#pv-tr').src = cfg.logo || LOGOS.tripura;
     $('#hdr-em').src = cfg.emblem || LOGOS.emblem; $('#hdr-tr').src = cfg.logo || LOGOS.tripura; $('#hdr-office').textContent = `${cfg.office} · Government of Tripura`;
   }
-  async function saveCfg(msg) { await store.set('cfg', cfg); applyCfg(); if (cur && !cur.id) cur.cardNo = nextCardNo(); renderPreview(); renderTemplates(); renderList(); if (msg) toast(msg, 'ok'); }
-  $('#c_save').onclick = () => { CF.forEach(k => (cfg[k] = $('#c_' + k).value.trim())); cfg.valid = +cfg.valid || 5; saveCfg('Settings saved'); };
+  async function saveCfg(msg) { await store.set('cfg', cfg); applyCfg(); if (cur && !cur.id) $('#f_cardNo').value = nextCardNo(); cbHint(); renderPreview(); renderTemplates(); renderList(); if (msg) toast(msg, 'ok'); }
+  $('#c_save').onclick = () => { CF.forEach(k => (cfg[k] = $('#c_' + k).value.trim())); cfg.valid = +cfg.valid || 5; cfg.cardCount = cardCount(); cfg.cardBase = cardBase() || DEF_CFG.cardBase; saveCfg('Settings saved'); };
   const imgSetting = (inp, key, opts) => $(inp).addEventListener('change', async ev => { const f = ev.target.files[0]; ev.target.value = ''; if (!f) return; try { cfg[key] = await processImage(f, opts); saveCfg('Image updated'); } catch (x) { toast(x.message, 'bad'); } });
   imgSetting('#c_authsign', 'authSign', { max: 600, type: 'image/png' });
   imgSetting('#c_emblem', 'emblem', { max: 500, type: 'image/png' });
@@ -398,6 +451,7 @@
   (async () => {
     await store.init();
     try { const c = await store.get('cfg'); if (c) cfg = { ...DEF_CFG, ...c }; } catch (x) { }
+    try { extraNos = (await store.get('extraNos')) || []; } catch (x) { }
     applyCfg();
     await loadEmps();
     fill(null);
