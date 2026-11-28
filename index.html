@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID Card Maker · Government of Tripura</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/templates.css">
+</head>
+<body>
+<header class="top">
+  <img id="hdr-em" alt="National Emblem">
+  <div class="tt"><h1>ID Card Maker</h1><p id="hdr-office">Government of Tripura</p></div>
+  <img id="hdr-tr" alt="Government of Tripura logo">
+</header>
+<nav class="tabs">
+  <button data-tab="create" class="on">Create / Edit card</button>
+  <button data-tab="saved">Saved cards <span id="cnt" class="badge">0</span></button>
+  <button data-tab="settings">Office settings</button>
+</nav>
+
+<main>
+<!-- ============ CREATE ============ -->
+<section id="create" class="on">
+  <div class="layout">
+    <form id="form" class="panel" novalidate autocomplete="off">
+      <div class="ph-head">
+        <h2 id="form-title">New ID card</h2>
+        <div class="cno">Card No. <b id="cardno">—</b></div>
+      </div>
+
+      <fieldset>
+        <legend>Photo &amp; signature</legend>
+        <div class="uploads">
+          <label class="drop" id="drop-photo">
+            <input type="file" id="in-photo" accept="image/*">
+            <img id="pv-photo" alt="" hidden>
+            <span class="dz"><b>Upload photo *</b><small>JPG/PNG · auto-cropped to passport size</small></span>
+          </label>
+          <label class="drop sig" id="drop-sign">
+            <input type="file" id="in-sign" accept="image/*">
+            <img id="pv-sign" alt="" hidden>
+            <span class="dz"><b>Holder's signature</b><small>Optional · PNG with transparent background works best</small></span>
+          </label>
+        </div>
+        <div class="row-btns"><button type="button" class="btn sm" id="rm-photo">Remove photo</button><button type="button" class="btn sm" id="rm-sign">Remove signature</button></div>
+        <div class="err" id="err-photo"></div>
+      </fieldset>
+
+      <div id="fields"></div>
+
+      <div class="actions">
+        <button type="submit" class="btn pri" id="btn-save">Save card</button>
+        <button type="button" class="btn" id="btn-new">Clear / new card</button>
+      </div>
+    </form>
+
+    <aside class="panel preview">
+      <h2>Choose a template</h2>
+      <div id="tpl-list" class="tpl-list"></div>
+      <div class="pv-head">
+        <h2>Live preview</h2>
+        <div class="seg" id="pv-side"><button data-s="both" class="on">Both</button><button data-s="front">Front</button><button data-s="back">Back</button></div>
+      </div>
+      <div id="pv" class="pv"></div>
+      <div class="dl">
+        <div class="dl-row">
+          <label>Image side
+            <select id="dl-side"><option value="both">Front + back (one image)</option><option value="front">Front only</option><option value="back">Back only</option><option value="separate">Front &amp; back (two files)</option></select>
+          </label>
+          <label>PDF layout
+            <select id="dl-pdf"><option value="card">Card size (front &amp; back pages)</option><option value="a4">A4 print sheet with crop marks</option></select>
+          </label>
+        </div>
+        <div class="dl-btns">
+          <button type="button" class="btn pri" data-dl="pdf">Download PDF</button>
+          <button type="button" class="btn" data-dl="png">Download PNG</button>
+          <button type="button" class="btn" data-dl="jpeg">Download JPEG</button>
+        </div>
+        <p class="note">Downloads use what is in the form right now. Save the card to keep it in “Saved cards”.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ SAVED ============ -->
+<section id="saved">
+  <div class="panel">
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search name, employee ID, card no., designation…">
+      <button class="btn sm" id="sel-all">Select all</button>
+      <button class="btn sm" id="sel-none">Clear selection</button>
+      <span class="sp"></span>
+      <button class="btn sm pri" id="bulk-pdf">A4 print PDF (selected)</button>
+      <button class="btn sm" id="bulk-zip">ZIP of PNG/JPEG (selected)</button>
+      <select id="bulk-fmt" class="sm"><option value="png">PNG</option><option value="jpeg">JPEG</option></select>
+    </div>
+    <div id="list" class="list"></div>
+    <div class="toolbar foot">
+      <button class="btn sm" id="backup">Export backup (.json)</button>
+      <label class="btn sm">Import backup<input type="file" id="restore" accept=".json,application/json" hidden></label>
+      <span class="note" id="store-note"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="settings">
+  <div class="panel narrow">
+    <h2>Office settings</h2>
+    <p class="note">These appear on every card.</p>
+    <div class="grid2">
+      <label class="fld">Office name<input id="c_office"></label>
+      <label class="fld">Default district<select id="c_district"></select></label>
+      <label class="fld">Issuing authority (title)<input id="c_auth"></label>
+      <label class="fld">Card number prefix<input id="c_pfx"></label>
+      <label class="fld full">Return address (printed on card back)<textarea id="c_addr" rows="2"></textarea></label>
+      <label class="fld">Default validity<select id="c_valid"></select></label>
+    </div>
+    <h3>Images</h3>
+    <div class="imgset">
+      <div><b>Issuing authority signature</b><img id="pv-auth" alt="" hidden><input type="file" id="c_authsign" accept="image/*"><button class="btn sm" id="rm-auth">Remove</button></div>
+      <div><b>National Emblem</b><img id="pv-em" alt=""><input type="file" id="c_emblem" accept="image/*"><button class="btn sm" id="rs-em">Use built-in</button></div>
+      <div><b>Govt. of Tripura logo</b><img id="pv-tr" alt=""><input type="file" id="c_logo" accept="image/*"><button class="btn sm" id="rs-tr">Use built-in</button></div>
+    </div>
+    <div class="actions"><button class="btn pri" id="c_save">Save settings</button></div>
+  </div>
+</section>
+</main>
+
+<div id="render-host" aria-hidden="true"></div>
+<div id="busy" hidden><div><span class="spin"></span><b id="busy-t">Working…</b></div></div>
+<div id="toast"></div>
+
+<script src="vendor/html-to-image.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

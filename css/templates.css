@@ -1,0 +1,176 @@
+/* ===== ID card templates =====
+   Cards are authored at 10 px per mm:
+   portrait  CR80 = 54 x 85.6 mm  -> 540 x 856 px
+   landscape CR80 = 85.6 x 54 mm  -> 856 x 540 px
+   Exports render at 2x (about 500 DPI). Use whole-pixel font sizes only. */
+.idc{position:relative;overflow:hidden;background:#fff;color:#1c2230;font-family:"Segoe UI",Arial,Helvetica,"Nirmala UI",sans-serif;border-radius:26px;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left;line-height:1.25}
+.idc *{box-sizing:border-box;margin:0;padding:0}
+.idc.p{width:540px;height:856px}
+.idc.l{width:856px;height:540px}
+.idc .a{position:absolute}
+.idc .bg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.idc img{display:block}
+.idc .logo{width:100%;height:100%;object-fit:contain}
+.idc .ph{width:100%;height:100%;object-fit:cover}
+.idc .ph0{width:100%;height:100%;display:block}
+.idc [data-fit]{white-space:nowrap;overflow:hidden}
+.idc .tric{background:linear-gradient(90deg,#ff9933 0 33.4%,#f2f2f2 33.4% 66.6%,#138808 66.6%)}
+.idc .tricv{background:linear-gradient(180deg,#ff9933 0 33.4%,#fff 33.4% 66.6%,#138808 66.6%)}
+
+/* shared back-side body */
+.idc .bkb{position:absolute;display:flex;flex-direction:column;justify-content:space-between}
+.idc .f{min-width:0}
+.idc .lbl{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#6b7280;font-weight:700;margin-bottom:3px}
+.idc .val{font-size:18px;font-weight:600;color:#1c2230;line-height:1.3}
+.idc .f.one .val{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idc .f.addr .val{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:17px}
+.idc .f.cno .val{font-size:26px;font-weight:800;letter-spacing:1px;color:var(--ac)}
+.idc .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.idc .notes{font-size:13px;line-height:1.4;color:#3f4652;border-left:4px solid var(--ac);padding:2px 0 2px 10px}
+.idc .notes p+p{margin-top:3px}
+.idc .sigs{display:flex;align-items:flex-end;gap:14px}
+.idc .qr{width:112px;height:112px;flex:none;padding:6px;background:#fff;border:1px solid #d5d9e0;border-radius:8px}
+.idc .qr svg{width:100%;height:100%;display:block}
+.idc .sg{flex:1;min-width:0;text-align:center;font-size:13px;color:#30363f}
+.idc .sg .si{height:50px;display:flex;align-items:flex-end;justify-content:center}
+.idc .sg .si img{max-height:50px;max-width:100%;object-fit:contain}
+.idc .sg .ln{border-top:2px solid #39404b;margin:3px 4px 4px}
+.idc .sg b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.25;color:#111}
+
+/* ---------- 1. Government Red ---------- */
+.t-red{--ac:#c3191f}
+.t-red .lg{width:104px;height:104px;border-radius:50%;background:#fff;padding:11px;box-shadow:0 4px 12px rgba(0,0,0,.28);top:26px}
+.t-red .hd{left:134px;right:134px;top:30px;text-align:center;color:#fff}
+.t-red .hd b{display:block;font-size:20px;letter-spacing:.6px;line-height:1.2}
+.t-red .hd .o{display:block;font-size:14px;margin-top:6px;opacity:.95}
+.t-red .hd .d{display:block;font-size:12px;margin-top:4px;opacity:.85;letter-spacing:1px;text-transform:uppercase}
+.t-red .pho{left:165px;top:186px;width:210px;height:210px;border-radius:50%;border:8px solid #fff;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.3);background:#dfe3ea}
+.t-red .nm{left:24px;right:24px;top:410px;text-align:center;font-size:34px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.t-red .ds{left:24px;right:24px;top:458px;text-align:center;font-size:21px;font-weight:700;color:#c3191f;text-transform:uppercase}
+.t-red .dp{left:24px;right:24px;top:490px;text-align:center;font-size:16px;color:#555}
+.t-red .rows{left:62px;right:44px;top:532px}
+.t-red .r{display:flex;font-size:19px;line-height:36px}
+.t-red .r span{width:150px;flex:none;color:#5a606b;font-weight:600}
+.t-red .r em{flex:1;min-width:0;font-style:normal;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-red .r em:before{content:": ";color:#5a606b}
+.t-red .ft{left:0;right:0;bottom:22px;text-align:center;color:#fff;font-size:17px;font-weight:700;letter-spacing:1.5px}
+.t-red .lgb{width:86px;height:92px;top:28px}
+.t-red .hdb{left:136px;right:136px;top:34px;text-align:center}
+.t-red .hdb b{display:block;font-size:20px;color:#c3191f;letter-spacing:.6px}
+.t-red .hdb span{display:block;font-size:14px;color:#3f4652;margin-top:5px}
+
+/* ---------- 2. Navy & Gold ---------- */
+.t-navy{--ac:#1b3f86}
+.t-navy .hb{left:0;top:0;width:540px;height:268px;background:linear-gradient(135deg,#0b1f48 0%,#1b3f86 100%)}
+.t-navy .gl{left:0;width:540px;height:7px;background:linear-gradient(90deg,#a87908,#f3d27a 50%,#a87908)}
+.t-navy .lg{width:94px;height:94px;border-radius:50%;background:#fff;padding:10px;top:24px;box-shadow:0 0 0 3px rgba(243,210,122,.7)}
+.t-navy .hd{left:128px;right:128px;top:28px;text-align:center;color:#fff}
+.t-navy .hd b{display:block;font-size:20px;letter-spacing:1px;line-height:1.2}
+.t-navy .hd .o{display:block;font-size:14px;margin-top:6px;color:#f3d27a}
+.t-navy .hd .d{display:block;font-size:12px;margin-top:3px;opacity:.85;letter-spacing:1px;text-transform:uppercase}
+.t-navy .pill{left:0;right:0;top:146px;text-align:center}
+.t-navy .pill span{display:inline-block;border:1.5px solid #f3d27a;color:#f3d27a;font-size:12px;letter-spacing:3px;font-weight:700;padding:4px 14px;border-radius:20px}
+.t-navy .pho{left:170px;top:190px;width:200px;height:244px;border:6px solid #fff;border-radius:12px;overflow:hidden;background:#dfe3ea;box-shadow:0 0 0 2px #d4a537,0 8px 22px rgba(0,0,0,.3)}
+.t-navy .nm{left:24px;right:24px;top:452px;text-align:center;font-size:32px;font-weight:800;color:#0b1f48;text-transform:uppercase}
+.t-navy .ds{left:24px;right:24px;top:497px;text-align:center;font-size:19px;font-weight:700;color:#a87908;text-transform:uppercase;letter-spacing:1px}
+.t-navy .dp{left:24px;right:24px;top:526px;text-align:center;font-size:16px;color:#555}
+.t-navy .grid{left:36px;right:36px;top:566px;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.t-navy .c{background:#f2f5fb;border-left:4px solid #1b3f86;border-radius:6px;padding:7px 12px}
+.t-navy .c .lbl{font-size:11px;margin-bottom:2px}
+.t-navy .c .v{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-navy .fb{left:0;bottom:0;width:540px;height:100px;background:#0b1f48}
+.t-navy .fb .tric{height:6px}
+.t-navy .ft{left:0;right:0;bottom:20px;text-align:center;color:#fff}
+.t-navy .ft b{display:block;font-size:18px;letter-spacing:1.5px}
+.t-navy .ft span{display:block;font-size:14px;color:#f3d27a;margin-top:4px}
+.t-navy .hbb{left:0;top:0;width:540px;height:150px;background:linear-gradient(135deg,#0b1f48,#1b3f86)}
+.t-navy .lgs{width:80px;height:80px;border-radius:50%;background:#fff;padding:8px;top:34px}
+.t-navy .fbb{left:0;bottom:0;width:540px;height:46px;background:#0b1f48;color:#f3d27a;font-size:13px;letter-spacing:2px;text-align:center;font-weight:700}
+.t-navy .fbb .tric{height:5px}
+.t-navy .fbb span{display:block;margin-top:11px}
+
+/* ---------- 3. Tricolour ---------- */
+.t-tri{--ac:#e46c0a}
+.t-tri .sf{left:0;top:0;width:540px;height:16px;background:#ff9933}
+.t-tri .lg{width:92px;height:96px;top:36px}
+.t-tri .hd{left:132px;right:132px;top:34px;text-align:center;color:#0b3d91}
+.t-tri .hd i{display:block;font-style:normal;font-size:16px;font-weight:600}
+.t-tri .hd b{display:block;font-size:20px;letter-spacing:.6px;margin-top:2px}
+.t-tri .hd span{display:block;font-size:13px;color:#3f4652;margin-top:4px}
+.t-tri .bands{left:0;width:540px;height:18px;background:linear-gradient(180deg,#ff9933 0 33.4%,#fff 33.4% 66.6%,#138808 66.6%)}
+.t-tri .wm{left:120px;top:300px;width:300px;height:450px;opacity:.06}
+.t-tri .pho{left:165px;top:200px;width:210px;height:254px;border-radius:14px;border:4px solid #0b3d91;overflow:hidden;background:#dfe3ea;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.t-tri .nm{left:24px;right:24px;top:470px;text-align:center;font-size:32px;font-weight:800;color:#0b3d91;text-transform:uppercase}
+.t-tri .ds{left:24px;right:24px;top:514px;text-align:center;font-size:19px;font-weight:700;color:#e46c0a;text-transform:uppercase;letter-spacing:.8px}
+.t-tri .dp{left:24px;right:24px;top:542px;text-align:center;font-size:16px;color:#555}
+.t-tri .rows{left:46px;right:46px;top:580px}
+.t-tri .r{display:flex;font-size:17px;padding:5px 12px;border-radius:6px;line-height:24px}
+.t-tri .r:nth-child(odd){background:#eef6ec}
+.t-tri .r span{width:150px;flex:none;color:#4b5563;font-weight:600}
+.t-tri .r em{flex:1;min-width:0;font-style:normal;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-tri .fb{left:0;bottom:0;width:540px;height:66px;background:#138808;border-top:6px solid #ff9933}
+.t-tri .ft{left:0;right:0;bottom:20px;text-align:center;color:#fff;font-size:18px;font-weight:700;letter-spacing:1.5px}
+.t-tri .lgs{width:80px;height:84px;top:30px}
+.t-tri .fbb{left:0;bottom:0;width:540px;height:46px;background:#138808;border-top:5px solid #ff9933;color:#fff;font-size:13px;text-align:center;letter-spacing:2px;font-weight:700;padding-top:10px}
+
+/* ---------- 4. Emerald Minimal ---------- */
+.t-emr{--ac:#0f7b4f}
+.t-emr .side{left:0;top:0;width:78px;height:100%;background:linear-gradient(180deg,#0f7b4f,#0a5134)}
+.t-emr .sd2{left:78px;top:0;width:6px;height:100%}
+.t-emr .vt{left:0;top:0;width:78px;height:100%;display:flex;align-items:center;justify-content:center}
+.t-emr .vt span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-size:22px;letter-spacing:7px;font-weight:700;white-space:nowrap}
+.t-emr .le{left:106px;top:28px;width:66px;height:98px}
+.t-emr .lt{right:22px;top:28px;width:104px;height:96px}
+.t-emr .hd{left:180px;right:132px;top:36px;text-align:center}
+.t-emr .hd b{display:block;font-size:18px;color:#0a5134;letter-spacing:.5px;line-height:1.2}
+.t-emr .hd span{display:block;font-size:13px;color:#4b5563;margin-top:5px}
+.t-emr .hr{left:106px;right:22px;height:2px;background:#e2e8e4}
+.t-emr .pho{left:106px;top:166px;width:196px;height:240px;border-radius:16px;overflow:hidden;background:#dfe3ea;border:1px solid #cfd8d3}
+.t-emr .info{left:322px;right:22px;top:170px}
+.t-emr .info .lbl{font-size:11px}
+.t-emr .info .v{font-size:19px;font-weight:700;margin-bottom:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-emr .info .bg2{font-size:38px;font-weight:800;color:#c62828;line-height:1.05}
+.t-emr .nm{left:106px;right:22px;top:428px;font-size:30px;font-weight:800;color:#10231a;text-transform:uppercase}
+.t-emr .ds{left:106px;right:22px;top:470px;font-size:18px;font-weight:700;color:#0f7b4f;text-transform:uppercase;letter-spacing:1px}
+.t-emr .dp{left:106px;right:22px;top:498px;font-size:15px;color:#555}
+.t-emr .rows{left:106px;right:22px;top:538px}
+.t-emr .r{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:1px solid #e5ebe7;padding:8px 0}
+.t-emr .r span{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:#6b7280;font-weight:700;flex:none}
+.t-emr .r em{font-style:normal;font-size:17px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-emr .cn{left:106px;bottom:34px}
+.t-emr .cn .v{font-size:21px;font-weight:800;color:#0f7b4f;letter-spacing:1px}
+.t-emr .qrf{right:22px;bottom:24px;width:96px;height:96px;padding:5px;border:1px solid #d5d9e0;border-radius:8px}
+.t-emr .qrf svg{width:100%;height:100%;display:block}
+.t-emr .les{left:106px;top:26px;width:58px;height:86px}
+.t-emr .lts{right:22px;top:26px;width:92px;height:84px}
+.t-emr .hds{left:172px;right:122px;top:36px;text-align:center}
+
+/* ---------- 5. Landscape Blue ---------- */
+.t-blue{--ac:#1565c0}
+.t-blue .hb{left:0;top:0;width:856px;height:128px;background:linear-gradient(90deg,#0a3d7a,#1565c0)}
+.t-blue .st{left:0;width:856px;height:8px}
+.t-blue .lg{width:96px;height:96px;border-radius:50%;background:#fff;padding:9px;top:16px}
+.t-blue .hd{left:140px;right:140px;top:20px;text-align:center;color:#fff}
+.t-blue .hd b{display:block;font-size:26px;letter-spacing:1px}
+.t-blue .hd .o{display:block;font-size:15px;margin-top:5px}
+.t-blue .hd .d{display:block;font-size:12px;margin-top:4px;opacity:.85;letter-spacing:1.4px;text-transform:uppercase}
+.t-blue .pho{left:40px;top:162px;width:190px;height:236px;border-radius:12px;border:4px solid #0a3d7a;overflow:hidden;background:#dfe3ea}
+.t-blue .bgb{left:40px;top:410px;width:190px;height:44px;border-radius:8px;background:#fdecea;color:#c62828;font-size:16px;font-weight:800;text-align:center;line-height:44px;letter-spacing:.5px}
+.t-blue .nm{left:262px;right:40px;top:160px;font-size:30px;font-weight:800;color:#0a3d7a;text-transform:uppercase}
+.t-blue .ds{left:262px;right:40px;top:202px;font-size:18px;font-weight:700;color:#1565c0;text-transform:uppercase;letter-spacing:1px}
+.t-blue .dp{left:262px;right:40px;top:230px;font-size:15px;color:#555}
+.t-blue .grid{left:262px;right:40px;top:272px;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.t-blue .grid .lbl{font-size:11px}
+.t-blue .grid .v{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #e3e8f0;padding-bottom:4px}
+.t-blue .fb{left:0;bottom:0;width:856px;height:58px;background:#0a3d7a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.t-blue .fb b{font-size:18px;letter-spacing:1.5px}
+.t-blue .fb span{font-size:14px;color:#cfe0f7}
+.t-blue .hbs{left:0;top:0;width:856px;height:92px;background:linear-gradient(90deg,#0a3d7a,#1565c0)}
+.t-blue .lgs{width:72px;height:72px;border-radius:50%;background:#fff;padding:7px;top:10px}
+.t-blue .hds{left:120px;right:120px;top:16px;text-align:center;color:#fff}
+.t-blue .hds b{display:block;font-size:22px;letter-spacing:1px}
+.t-blue .hds span{display:block;font-size:14px;margin-top:4px}
+.t-blue .fbs{left:0;bottom:0;width:856px;height:40px;background:#0a3d7a;color:#cfe0f7;font-size:13px;letter-spacing:2px;text-align:center;line-height:40px;font-weight:700}
+.t-blue .col2{left:548px;right:36px;top:116px;bottom:56px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch}
+.t-blue .col2 .qr{width:120px;height:120px;align-self:center}
+.t-blue .col2 .notes{font-size:12px}
